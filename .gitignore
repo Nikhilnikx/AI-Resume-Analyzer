@@ -1,0 +1,25 @@
+k# Node
+node_modules/
+npm-debug.log
+
+# Environment
+.env
+.env.*
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# React build
+dist/
+
+# Mac
+.DS_Store
+
+# Uploads
+uploads/
+
+# IDE
+.vscode/
+.idea/

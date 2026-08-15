@@ -1,0 +1,132 @@
+:root {
+  /* Palette — "control panel for your career": deep ink surface,
+     brass accent for the primary score readout, teal for matches,
+     rose reserved only for gaps/warnings. */
+  --ink: #10141c;
+  --panel: #1a2130;
+  --panel-raised: #212a3b;
+  --border: #2b3446;
+  --paper: #edeff3;
+  --muted: #8b93a7;
+  --brass: #d4a94f;
+  --brass-dim: #8a723a;
+  --teal: #4fbdb0;
+  --rose: #e2665f;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--brass);
+  color: #1a1408;
+}
+.btn-primary:hover { background: #e0b968; }
+.btn-primary:disabled {
+  background: var(--brass-dim);
+  color: #2c2410;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--paper);
+}
+.btn-ghost:hover { border-color: var(--brass); }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  margin: 3px;
+}
+.pill-matched { color: var(--teal); border-color: rgba(79,189,176,0.4); background: rgba(79,189,176,0.08); }
+.pill-missing { color: var(--rose); border-color: rgba(226,102,95,0.4); background: rgba(226,102,95,0.08); }
+.pill-neutral { color: var(--muted); }
+
+input, textarea {
+  width: 100%;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--paper);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brass);
+}
+
+.error-text {
+  color: var(--rose);
+  font-size: 14px;
+}
